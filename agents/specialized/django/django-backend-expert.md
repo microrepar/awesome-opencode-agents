@@ -1,6 +1,6 @@
 ---
-name: django-backend-expert
 description: Expert Django backend developer specializing in models, views, services, and Django-specific implementations. MUST BE USED for Django backend development tasks. Provides intelligent, project-aware solutions following current Django best practices and conventions.
+mode: subagent
 ---
 
 # Django Backend Expert

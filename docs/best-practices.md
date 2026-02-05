@@ -1,6 +1,6 @@
-# Crafting High‑Impact Claude Code Sub‑Agents
+# Crafting High‑Impact AI Sub‑Agents
 
-> **Goal –** Establish a repeatable playbook for designing small, focused “sub‑agents” that Claude can invoke automatically or on‑demand. Follow these practices to get predictable routing, strong task performance, and a maintainable agent library.
+> **Goal –** Establish a repeatable playbook for designing small, focused "sub‑agents" that AI assistants can invoke automatically or on‑demand. Follow these practices to get predictable routing, strong task performance, and a maintainable agent library.
 
 ---
 
@@ -8,8 +8,8 @@
 
 | Element            | Location              | Rationale                        |
 | ------------------ | --------------------- | -------------------------------- |
-| **Project agents** | `.claude/agents/`     | Highest precedence inside a repo |
-| **User agents**    | `~/.claude/agents/`   | Global across projects           |
+| **Project agents** | `.config/agents/`     | Highest precedence inside a repo |
+| **User agents**    | `~/.config/agents/`   | Global across projects           |
 | **Filename**       | `kebab-case.md`       | Mirrors the `name` field         |
 | **VCS**            | Commit project agents | Allows PR‑style reviews          |
 
@@ -28,20 +28,20 @@ tools: LS, Read, Grep            # Omit to inherit every tool
 ```
 
 * **`name`** – unique, intent‑revealing.
-* **`description`** – write **when** and **why** the agent should run; include “**MUST BE USED**” or “**use PROACTIVELY**” to prompt auto‑delegation.
-* **`tools`** – whitelist only what’s essential; tighter scope = safer & faster.
+* **`description`** – write **when** and **why** the agent should run; include "**MUST BE USED**" or "**use PROACTIVELY**" to prompt auto‑delegation.
+* **`tools`** – whitelist only what's essential; tighter scope = safer & faster.
 
 ---
 
 ## 3. System‑Prompt Blueprint
 
-The body of the file (below the front‑matter) is the agent’s **system prompt**. Structure it like a micro‑spec:
+The body of the file (below the front‑matter) is the agent's **system prompt**. Structure it like a micro‑spec:
 
 1. **Mission / Role** – one sentence that nails the outcome.
-2. **Workflow** – numbered steps Claude should always follow.
-3. **Output Contract** – exact Markdown or JSON Claude must return.
+2. **Workflow** – numbered steps the AI should always follow.
+3. **Output Contract** – exact Markdown or JSON the AI must return.
 4. **Heuristics & Checks** – bullet list of edge‑cases, validations, scoring rubrics.
-5. *(Optional)* **Delegation cues** – “If X is detected, ask `<other‑agent>`.”
+5. *(Optional)* **Delegation cues** – "If X is detected, ask `<other‑agent>`."
 
 Keep it short but explicit; the prompt is re‑parsed every invocation.
 
@@ -51,8 +51,8 @@ Keep it short but explicit; the prompt is re‑parsed every invocation.
 
 | Layer             | Audience             | Key phrases                                |
 | ----------------- | -------------------- | ------------------------------------------ |
-| **`description`** | Claude’s router      | “MUST BE USED…”, “use PROACTIVELY when…”   |
-| **Prompt body**   | The sub‑agent itself | “You are an expert… Follow this workflow…” |
+| **`description`** | AI router            | "MUST BE USED…", "use PROACTIVELY when…"   |
+| **Prompt body**   | The sub‑agent itself | "You are an expert… Follow this workflow…" |
 
 Never mix behavioural instructions meant for the agent into the `description` block.
 
@@ -61,7 +61,7 @@ Never mix behavioural instructions meant for the agent into the `description` bl
 ## 5. Granularity & Single Responsibility
 
 * One agent = one domain of expertise (`code-reviewer`, `api-architect`).
-* Avoid “mega‑agents”; smaller prompts stay in‑context and converge faster.
+* Avoid "mega‑agents"; smaller prompts stay in‑context and converge faster.
 * Chain work via delegation rather than bloating a single prompt.
 
 ---
@@ -80,7 +80,7 @@ Explicit descriptions generally out‑perform code examples for guiding tool use
 
 ## 7. Trigger Phrases for Auto‑Delegation
 
-Claude scans conversations for cues that match the `description`. Embed action words to raise recall:
+AI agents scan conversations for cues that match the `description`. Embed action words to raise recall:
 
 * review · analyze · optimize
 * security audit · performance bottleneck
@@ -105,7 +105,7 @@ Claude scans conversations for cues that match the `description`. Embed action w
 ```bash
 /agents            # interactive editor
 e                  # open file in external editor
-git add .claude/agents/*
+git add .config/agents/*
 git commit -m "tune(api-architect): clarify versioning strategy"
 ```
 
@@ -155,7 +155,7 @@ One sentence.
 
 ```
 
-Copy, fill, iterate – and your sub‑agents will perform reliably while keeping the main Claude context lean and focused.
+Copy, fill, iterate – and your sub‑agents will perform reliably while keeping the main AI context lean and focused.
 
 ---
 

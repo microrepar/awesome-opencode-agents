@@ -1,22 +1,43 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to OpenCode when working with code in this repository.
 
 ## Project Overview
 
-This is the Awesome Claude Agents repository - a collection of specialized AI agents that extend Claude Code's capabilities through intelligent orchestration and domain expertise. The agents work together as a development team, with each agent having specific expertise and delegation patterns.
+This is the **Awesome OpenCode Agents** repository - a collection of 24 specialized AI agents that extend OpenCode's capabilities through intelligent orchestration and domain expertise. The agents work together as a development team, with each agent having specific expertise and delegation patterns.
+
+## Dev Environment Tips
+
+- Install dependencies with `npm install` before running scaffolds.
+- Use `npm run dev` for the interactive TypeScript session that powers local experimentation.
+- Run `npm run build` to refresh the CommonJS bundle in `dist/` before shipping changes.
+- Store generated artefacts in `.context/` so reruns stay deterministic.
+
+## Testing Instructions
+
+- Execute `npm run test` to run the Jest suite.
+- Append `-- --watch` while iterating on a failing spec.
+- Trigger `npm run build && npm run test` before opening a PR to mimic CI.
+- Add or update tests alongside any generator or CLI changes.
+
+## PR Instructions
+
+- Follow Conventional Commits (for example, `feat(scaffolding): add doc links`).
+- Cross-link new scaffolds in `docs/README.md` and `agents/README.md` so future agents can find them.
+- Attach sample CLI output or generated markdown when behaviour shifts.
+- Confirm the built artefacts in `dist/` match the new source changes.
 
 ## Working with Agents
 
 When creating or modifying agents:
-1. Agents are Markdown files with YAML frontmatter
+1. Agents are Markdown files with YAML frontmatter (for agent definitions)
 2. Most agents should omit the `tools` field to inherit all available tools
 3. Use XML-style examples in descriptions for intelligent invocation
 4. Agents return structured findings for main agent coordination
 
-## Orchestration Pattern for Claude Code
+## Orchestration Pattern for OpenCode
 
-Since sub-agents in Claude Code cannot directly invoke other sub-agents, orchestration follows this strict pattern:
+Since sub-agents in OpenCode cannot directly invoke other sub-agents, orchestration follows this strict pattern:
 
 ### CRITICAL: Agent Routing Protocol
 
@@ -32,7 +53,7 @@ Since sub-agents in Claude Code cannot directly invoke other sub-agents, orchest
 ```
 User: "Build a user management system"
 
-Main Claude Agent:
+Main OpenCode Agent:
 1. First, I'll use the tech-lead-orchestrator to analyze and get routing
    → Tech lead returns Agent Routing Map with SPECIFIC agents
    
@@ -82,7 +103,7 @@ The project follows a hierarchical structure:
 1. **Orchestrators** (`agents/orchestrators/`)
    - `tech-lead-orchestrator`: Coordinates complex projects through three-phase workflow (Research → Planning → Execution)
    - `project-analyst`: Detects technology stack and enables intelligent routing
-   - `team-configurator`: Creates agent routing rules in CLAUDE.md files
+   - `team-configurator`: Creates agent routing rules in AGENTS.md files
 
 2. **Core Agents** (`agents/core/`)
    - Cross-cutting concerns like code archaeology, reviews, performance, and documentation
@@ -98,7 +119,7 @@ The project follows a hierarchical structure:
 
 ### Three-Phase Orchestration Workflow (Main Agent Coordinated)
 
-The main Claude agent implements a human-in-the-loop workflow using the tech-lead-orchestrator:
+The main OpenCode agent implements a human-in-the-loop workflow using the tech-lead-orchestrator:
 
 1. **Research Phase**: Tech-lead analyzes requirements and returns structured findings
 2. **Approval Gate**: Main agent presents findings and waits for human approval
@@ -180,12 +201,23 @@ System prompt content...
    - Verify delegation works correctly
    - Ensure quality of output
 
+## Repository Map
+- `agents/` — Contains all 24 specialized agent definitions organized hierarchically (orchestrators/, core/, universal/, specialized/)
+- `docs/` — Documentation including creating-agents.md, best-practices.md, dependencies.md
+- `AGENTS.md/` — This file - project context and configuration for OpenCode
+- `CONTRIBUTING.md/` — Contribution guidelines and standards
+- `README.md/` — Main project documentation and quick start guide
+
+## AI Context References
+- Documentation index: `.context/docs/README.md`
+- Agent playbooks: `.context/agents/README.md`
+- Contributor guide: `CONTRIBUTING.md`
+
 ## Important Files and Patterns
 
-- `docs/orchestration-patterns.md`: Detailed three-phase workflow documentation
 - `docs/creating-agents.md`: Guide for creating new agents
 - `docs/best-practices.md`: Agent development best practices
-- `examples/`: Real-world usage examples
+- `docs/dependencies.md`: Dependencies and MCP setup
 - All agents support human-in-the-loop through the tech-lead's approval gate
 
 ## Complete Orchestration Example
@@ -258,6 +290,85 @@ Main Agent: "Based on the tech-lead's routing, I'll now coordinate the implement
 ## Critical Reminders
 
 - ALWAYS use tech-lead-orchestrator for multi-step tasks to get proper agent routing
-- FOLLOW the agent routing map exactly - do not improvise
-- USE deep reasoning when coordinating the recommended agents
-- TRUST the tech-lead's expertise in agent selection
+
+---
+
+## AI Team Configuration (autogenerated by team-configurator)
+
+**Important: YOU MUST USE subagents when available for the task.**
+
+### Detected Technology Stack
+- **Project Type**: AI Agent Definition Repository (meta-project)
+- **Primary Content**: Markdown-based agent definitions with YAML frontmatter
+- **Structure**: Hierarchical organization (orchestrators, core, universal, specialized)
+- **Documentation**: Markdown-heavy (README.md, AGENTS.md, docs/)
+- **Build Tools**: None (documentation repository)
+- **Testing**: Manual agent testing workflows
+
+### Recommended Agent Assignments
+
+| Task | Agent | Notes |
+|------|-------|-------|
+| **Create/modify agents** | documentation-specialist | Primary for crafting agent definitions and YAML frontmatter |
+| **Review agent quality** | code-reviewer | Mandatory for all agent changes - checks frontmatter, structure, examples |
+| **Optimize token efficiency** | performance-optimizer | Critical for agent prompt optimization (agents are token-intensive) |
+| **Explore agent ecosystem** | code-archaeologist | Use when analyzing agent relationships or auditing the collection |
+| **Update project docs** | documentation-specialist | For README.md, guides, and technical documentation |
+| **Plan agent improvements** | tech-lead-orchestrator | Use for multi-step agent refactoring or architecture changes |
+| **Analyze agent patterns** | project-analyst | For detecting agent usage patterns and dependencies |
+
+### Agents to AVOID
+
+| Agent | Reason |
+|-------|--------|
+| **All framework-specific agents** (django-*, laravel-*, rails-*, react-*, vue-*) | This is a meta-project OF agents, not a framework application. Framework agents are irrelevant. |
+| **Universal framework agents** (backend-developer, frontend-developer, api-architect, tailwind-css-expert) | Not applicable - we maintain agent definitions, not application code. |
+| **Python specialist agents** (python-*, fastapi-*, ml-*, web-scraping-*) | These agents are PART of this collection, not used TO maintain it. |
+
+### Special Workflow Notes
+
+1. **Agent Creation Cycle**: When creating new agents:
+   - Use documentation-specialist to draft the agent definition
+   - Use code-reviewer to validate YAML frontmatter and structure
+   - Use performance-optimizer to minimize token usage
+   - Test the agent manually in a real project before committing
+
+2. **Agent Maintenance**: When modifying existing agents:
+   - Always run code-reviewer to catch YAML syntax errors
+   - Preserve the structured return format in agent prompts
+   - Keep examples updated and relevant
+   - Monitor token consumption (this repository is experimental and token-intensive)
+
+3. **Documentation Updates**: This repository serves as documentation:
+   - Keep README.md synchronized with agent collection
+   - Update AGENTS.md when agent patterns change
+   - Maintain clear examples in docs/
+   - Use documentation-specialist for all doc changes
+
+4. **Meta-Project Considerations**:
+   - You are maintaining a collection OF agents, not building an application
+   - Focus on agent quality, consistency, and token efficiency
+   - Test agents in real projects before merging
+   - The "framework" here is the agent orchestration system itself
+
+### Example Commands
+
+**Create a new agent:**
+```
+"use @agent-documentation-specialist to create a new agent for [domain] expertise following the project's agent template"
+```
+
+**Review an agent definition:**
+```
+"use @agent-code-reviewer to review agents/specialized/python/python-expert.md for YAML frontmatter validity, structure, and quality"
+```
+
+**Optimize agent token usage:**
+```
+"use @agent-performance-optimizer to analyze agents/orchestrators/tech-lead-orchestrator.md and reduce token consumption while maintaining functionality"
+```
+
+**Audit the agent collection:**
+```
+"use @agent-code-archaeologist to explore the agents/ directory and provide a comprehensive report on agent organization, patterns, and relationships"
+```

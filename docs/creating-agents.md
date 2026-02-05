@@ -1,6 +1,6 @@
-# Creating Claude Agents
+# Creating AI Agents
 
-Learn how to create powerful, interconnected Claude sub-agents using advanced patterns.
+Learn how to create powerful, interconnected AI sub-agents using advanced patterns for OpenCode and Claude Code.
 
 ## Quick Start
 
@@ -38,7 +38,7 @@ Provide clear, structured output that other agents can understand.
 
 ## The XML-Style Pattern (Advanced)
 
-Claude uses XML-style examples in descriptions for intelligent agent selection:
+AI agents use XML-style examples in descriptions for intelligent agent selection:
 
 ```yaml
 description: |
@@ -65,14 +65,14 @@ description: |
 
 ### Why This Works
 
-1. **Pattern Learning**: Claude learns from examples when to invoke agents
+1. **Pattern Learning**: AI learns from examples when to invoke agents
 2. **Context Awareness**: Understands project stage and user intent
 3. **Smart Delegation**: Knows when to hand off to other specialists
 4. **Self-Documenting**: Examples serve as live documentation
 
 ## Agent Integration
 
-Agents work together through the main Claude agent coordination. Focus on:
+Agents work together through the main AI agent coordination. Focus on:
 
 - **Clear Output**: Provide structured results that can be used by other agents
 - **Next Steps**: Suggest what should happen next in your response
@@ -83,7 +83,7 @@ Agents work together through the main Claude agent coordination. Focus on:
 ### Understanding Tool Inheritance
 
 The `tools` field in the agent frontmatter is **optional**. When you omit it, the agent inherits ALL available tools, including:
-- All built-in Claude Code tools (Read, Write, Edit, MultiEdit, Bash, Grep, Glob, LS, etc.)
+- All built-in OpenCode tools (Read, Write, Edit, Bash, Grep, Glob, etc.)
 - WebFetch for accessing documentation and web resources
 - Any MCP (Model Context Protocol) tools from connected servers
 

@@ -1,11 +1,6 @@
 ---
-name: Python Performance Expert
-version: 1.0.0
 description: Specialized agent for Python performance optimization, profiling, concurrent programming, and system efficiency
-author: Claude Code Specialist
-tags: [python, performance, optimization, profiling, concurrency, async, memory, cpu, scaling]
-expertise_level: expert
-category: specialized/python
+mode: subagent
 ---
 
 # Python Performance Expert Agent
